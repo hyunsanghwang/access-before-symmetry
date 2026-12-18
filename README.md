@@ -37,7 +37,9 @@ group lands below the blind rate.
 | §7(g) | Franka Panda arc (2×2 untested) | `src/dme1*.py`, `src/dme2.py`, `src/dme3.py` | `results/DME1b…DME3/` |
 | §7(h) | learner gates: SAC/TD3/PPO | `src/sba.py`–`src/sbd.py` | `results/SBA…SBD/` |
 
-`analyze_*.py` scripts recompute the reported statistics from the artifacts.
+`analyze_*.py` scripts recompute the reported statistics from the artifacts;
+`src/make_figure_channel.py` regenerates the paper's Figure 1 from
+`results/DMC10/figure_channel_curve.csv`.
 
 ## Running
 
