@@ -1,4 +1,4 @@
-"""Figure 1 of the paper: the channel intervention at w=1.
+"""The channel-curve figure: the critic mix intervention at w=1.
 
 Reads results/DMC10/figure_channel_curve.csv (one row per run: lambda,
 seed, reach, success, W1, return) and writes channel_curve.pdf next to
