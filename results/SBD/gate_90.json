@@ -1,0 +1,12 @@
+{
+ "seed90": {
+  "final_reach": 0.746875,
+  "max_reach": 0.90625,
+  "final_success": 0.1296875,
+  "last10_minus_prev10": -0.04140624999999998,
+  "reach_clause": false,
+  "retention_clause": false
+ },
+ "passed": false,
+ "B": 132000
+}

@@ -1,0 +1,18 @@
+{
+ "C2": {
+  "matches": true,
+  "size": 288
+ },
+ "C3": {
+  "matches": true,
+  "size": 192
+ },
+ "C4": {
+  "matches": true,
+  "size": 144
+ },
+ "C6": {
+  "matches": true,
+  "size": 96
+ }
+}

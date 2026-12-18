@@ -1,0 +1,46 @@
+{
+ "analytic_blind_rate": 0.16666666666666669,
+ "tolerance": 0.03,
+ "per_seed": {
+  "seed80": {
+   "success_500k": 0.115625,
+   "abs_gap_500k": 0.05104166666666668,
+   "within_500k": false,
+   "success_300k": 0.115625,
+   "abs_gap_300k": 0.05104166666666668,
+   "within_300k": false,
+   "reach_500k": 0.9375,
+   "cond_align_500k": 0.12333333333333334,
+   "cond_abs_gap_500k": 0.04333333333333335
+  },
+  "seed81": {
+   "success_500k": 0.184375,
+   "abs_gap_500k": 0.017708333333333326,
+   "within_500k": true,
+   "success_300k": 0.053125,
+   "abs_gap_300k": 0.11354166666666668,
+   "within_300k": false,
+   "reach_500k": 0.9046875,
+   "cond_align_500k": 0.20379965457685667,
+   "cond_abs_gap_500k": 0.037132987910189985
+  }
+ },
+ "pooled_success_500k": 0.15000000000000002,
+ "pooled_abs_gap": 0.016666666666666663,
+ "pooled_within": true,
+ "boot_ci": [
+  0.115625,
+  0.184375
+ ],
+ "boot_width": 0.06875,
+ "band": [
+  0.1366666666666667,
+  0.19666666666666668
+ ],
+ "ci_contained_in_band": false,
+ "n_seeds_within": 1,
+ "pooled_reach_500k": 0.92109375,
+ "pooled_cond_align": 0.1628498727735369,
+ "supplement_note": "cond_align = success / reach, the alignment rate among starts that reached. Reported as a labelled supplement; E-3 is scored on the registered unconditional form above.",
+ "caveat": "n=2 seeds: the seed bootstrap has only 3 distinct atoms, so the interval is a restatement of the two values, not an estimate of sampling error. The pilot ran 500k, not the registered 300k; both are reported."
+}

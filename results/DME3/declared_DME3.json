@@ -1,0 +1,52 @@
+{
+ "inherits": "DM-E1c, except the start distribution and EP_LEN",
+ "changed": {
+  "start_distribution": "end-effector IK-placed 0.10-0.18 m from the nut, approach direction uniform on a 60-deg cone from vertical, gripper yaw uniform; nut placement and yaw unchanged",
+  "EP_LEN": [
+   150,
+   100
+  ]
+ },
+ "budget": 500000,
+ "snapshot_every": 5000,
+ "actor_steps": [
+  100000,
+  200000,
+  300000,
+  400000,
+  500000
+ ],
+ "frame_skip": 40,
+ "eval_starts_md5": "b32b02a8456ef33f33e8153200c1c232",
+ "eval_starts_note": "NEW starts, built from the new distribution by VecPanda(128, seed=777).reset(); the digest is written here because REPORT_DME2 section 8 found DM-E1b had declared none",
+ "eval_start_distance": {
+  "n": 128,
+  "min": 0.10106161987862816,
+  "max": 0.17900778113967103,
+  "mean": 0.13997060083652854,
+  "median": 0.14193063666671382
+ },
+ "ik_rejections_during_eval_build": 9,
+ "asset": "shared from results_DME1/asset/ (Menagerie cda5236f)",
+ "gates": [
+  "G-1 symmetry",
+  "G-2 blind rate",
+  "G-4 invariance smoke",
+  "G-6 stability pilot (replaces G-3's role)"
+ ],
+ "registered": {
+  "S1": "G-6: E1-0 at w=0, seeds 40-45 -- mean reach >= 0.90 AND >= 5/6 seeds >= 0.80 AND no seed's final-five W1 > 10 (the DM-E2 collapse signature). Failure halts the session.",
+  "T1": "interaction (E6P-E1P)-(E60-E10) on success positive, CI excluding 0",
+  "T2": "E6-P success >= 0.70 and E6-P - E6-0 positive, CI excluding 0",
+  "T3": "averaged arms' final W1 < 1e-8; unconstrained arms' > 0.1",
+  "T4": "reach >= 0.80 in ALL four arms",
+  "floor_rule": "success comparisons only where both arms' reach >= 0.30 (expected moot here, by design)"
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "unit": "seed",
+  "interval": "percentile"
+ },
+ "final_value": "mean of the last five snapshots",
+ "hard_stop": "one session; no successor proposed whatever the outcome"
+}

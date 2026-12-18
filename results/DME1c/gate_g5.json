@@ -1,0 +1,29 @@
+{
+ "episodes": 2,
+ "frames": 300,
+ "width": 854,
+ "height": 480,
+ "fps": 25,
+ "path": "g5_smoke_480p.mp4",
+ "size_mb": 0.53,
+ "markers": "orange = marked nut face (object yaw); cyan = end-effector yaw",
+ "per_episode": [
+  {
+   "start": 0,
+   "final_d": 0.022332011459016806,
+   "final_mis_deg": 9.684203545278015,
+   "nut_yaw_deg": -24.9,
+   "reached": true,
+   "aligned_any_step": true
+  },
+  {
+   "start": 1,
+   "final_d": 0.01440937310048883,
+   "final_mis_deg": -22.408236418892685,
+   "nut_yaw_deg": -167.8,
+   "reached": true,
+   "aligned_any_step": true
+  }
+ ],
+ "actor": "actor_g3_E1_0_w0p0_s80_500000.pt"
+}

@@ -1,0 +1,85 @@
+{
+ "inherits": "DM-E1c exactly; only the arms, weights and seeds differ",
+ "budget": 500000,
+ "snapshot_every": 5000,
+ "actor_steps": [
+  100000,
+  200000,
+  300000,
+  400000,
+  500000
+ ],
+ "frame_skip": 40,
+ "eval_starts_md5": "d5738da63b5041097d1927abf4987811",
+ "eval_starts_note": "VecPanda(128, seed=777).reset(); md5-checked identical to DM-E1b/DM-E1c's",
+ "asset": "shared from results_DME1/asset/ (Menagerie cda5236f)",
+ "wave_A": {
+  "specs": [
+   "E1-0:0.0:40",
+   "E1-0:0.0:41",
+   "E1-0:0.0:42",
+   "E1-0:0.0:43",
+   "E1-0:0.0:44",
+   "E1-0:0.0:45"
+  ],
+  "n": 6,
+  "gate": "P-1 gates the launch of B and C"
+ },
+ "wave_BC": {
+  "specs": [
+   "E6-P:0.05:40",
+   "E6-P:0.05:41",
+   "E6-P:0.05:42",
+   "E6-P:0.05:43",
+   "E6-P:0.05:44",
+   "E6-P:0.05:45",
+   "E6-P:0.1:40",
+   "E6-P:0.1:41",
+   "E6-P:0.1:42",
+   "E6-P:0.1:43",
+   "E6-P:0.1:44",
+   "E6-P:0.1:45",
+   "E6-0:0.05:40",
+   "E6-0:0.05:41",
+   "E6-0:0.05:42",
+   "E6-0:0.05:43",
+   "E6-0:0.05:44",
+   "E6-0:0.05:45",
+   "E6-0:0.1:40",
+   "E6-0:0.1:41",
+   "E6-0:0.1:42",
+   "E6-0:0.1:43",
+   "E6-0:0.1:44",
+   "E6-0:0.1:45",
+   "E6-P:0.0:40",
+   "E6-P:0.0:41"
+  ],
+  "n": 26
+ },
+ "read_not_rerun": [
+  "E6-P w=0.25 (results_DME1c)",
+  "E6-0 w=0.25 (results_DME1c)"
+ ],
+ "amendment_E6P_w0": {
+  "seeds": [
+   40,
+   41
+  ],
+  "reason": "P-2's w=0 anchor would otherwise be E1-0, a different arm and encoding; the protocol offers these 2 seeds and they are taken"
+ },
+ "actor_policy": "first seed of every cell (40) at 5 evenly spaced steps; 6 cells x 5 = 30 files; critic checkpoints 0",
+ "registered": {
+  "P1": "E1-0 at w=0 on seeds 40-45 reaches >= 0.80 in mean with >= 4/6 seeds >= 0.80; failure ends the session",
+  "P2": "E6-P reach monotone non-increasing in w over {0, 0.05, 0.10, 0.25}",
+  "P3": "at the best swept dose, E6-P success >= 0.70 with reach >= 0.80",
+  "P4": "at each swept w, E6-P - E6-0 on reach positive, CI excluding 0",
+  "floor_rule": "NEW, replaces DM-E1c's CI-width check: no success comparison is interpreted unless both arms' reach >= 0.30; below that the cell is reported as reach-floored"
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "unit": "seed",
+  "interval": "percentile"
+ },
+ "final_value": "mean of the last five snapshots",
+ "note": "final Panda session; no successor proposals that extend the arc"
+}

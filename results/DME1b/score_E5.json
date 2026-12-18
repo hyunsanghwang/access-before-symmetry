@@ -1,0 +1,16 @@
+{
+ "identity": "reach-success = fraction of the 128 eval episodes with final distance < D_TOL, so reach >= 0.5 <=> median final distance <= D_TOL",
+ "d_tol": 0.05,
+ "per_seed_reach": {
+  "snaps_g3_E1_0_w0p0_s80.csv": 0.778125,
+  "snaps_g3_E1_0_w0p0_s81.csv": 0.48125
+ },
+ "per_seed_median_within_tol": {
+  "snaps_g3_E1_0_w0p0_s80.csv": true,
+  "snaps_g3_E1_0_w0p0_s81.csv": false
+ },
+ "pooled_reach": 0.6296875,
+ "pooled_median_within_tol": true,
+ "verdict_per_seed": "1/2 seeds",
+ "note": "E-5 was registered under Phase 1 but its data source is the G-3 pilot, which completed; scored here. E-1..E-4 remain unscored."
+}

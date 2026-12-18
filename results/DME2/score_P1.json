@@ -1,0 +1,28 @@
+{
+ "P1": {
+  "per_seed": {
+   "40": 0.9875,
+   "41": 1.0,
+   "42": 0.93125,
+   "43": 0.9953125,
+   "44": 0.3171875,
+   "45": 0.0125
+  },
+  "mean": 0.7072916666666668,
+  "ci": [
+   0.37890625000000006,
+   0.9856770833333334
+  ],
+  "n_seeds_ge_080": 4,
+  "mean_ge_080": false,
+  "seeds_ge_4": true,
+  "passed": false,
+  "comparison": {
+   "dme1b_dme1c_pilot_seeds_80_81": [
+    0.9375,
+    0.9047
+   ],
+   "note": "the DM-E1c pilot's two seeds at the same arm and w"
+  }
+ }
+}

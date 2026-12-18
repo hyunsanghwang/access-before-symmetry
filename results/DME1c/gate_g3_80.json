@@ -1,0 +1,12 @@
+{
+ "seed80": {
+  "final_reach": 0.9375,
+  "final_success": 0.115625,
+  "max_reach": 0.96875,
+  "first_cross_080": 350000,
+  "last10_minus_prev10": 0.03671875000000002,
+  "plateaued": false
+ },
+ "passed": true,
+ "both_plateaued": false
+}

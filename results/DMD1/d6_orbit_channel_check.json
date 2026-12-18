@@ -1,0 +1,11 @@
+{
+ "Z/6": {
+  "first_harm_residual": 7.450580596923828e-08,
+  "twelfth_harm_preserved_maxdev": 2.6089449723515346e-06
+ },
+ "Z/12": {
+  "first_harm_residual": 4.967053731282552e-08,
+  "twelfth_harm_preserved_maxdev": 2.0066897074011436e-06
+ },
+ "note": "the E12 encoding contains ONLY harmonics 1 and 12 of phi; both are treated identically by Z/6 and Z/12 averaging (1 annihilated, 12 preserved). Harmonic 6 -- the only thing the two groups treat differently -- is absent from the encoding."
+}

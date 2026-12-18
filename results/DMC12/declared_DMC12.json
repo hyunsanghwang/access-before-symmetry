@@ -1,0 +1,58 @@
+{
+ "question": "is the dose optimum interior, and does the 2x2 gap persist across the useful dose range?",
+ "inherits": "DM-C9 exactly (module imported, not copied); only the output dir and the seed block differ",
+ "install": {
+  "kp": 1000,
+  "narrow_starts": true,
+  "note": "dmc5.install() called explicitly at import; importing dmc9 does NOT call it"
+ },
+ "swept": {
+  "arms": [
+   "E6-0",
+   "E6-P"
+  ],
+  "w": [
+   0.1,
+   0.25,
+   0.5
+  ],
+  "seeds": [
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77
+  ],
+  "n_runs": 48
+ },
+ "budget": 300000,
+ "snapshot_every": 3000,
+ "endpoints_read_not_rerun": {
+  "w0": "analytic blind rate 1/6, plus DM-C9's w=0 cells (seeds 22-25)",
+  "w1": "DM-C9's w=1.0 cells (seeds 22-25)",
+  "source": "results_DMC9/scores_DMC9.json, read at analysis time"
+ },
+ "eval_starts": {
+  "n": 128,
+  "seed": 777,
+  "md5": "da0dc74932a2dbc3a3599bf1af6c3f47",
+  "expected": "da0dc74932a2dbc3a3599bf1af6c3f47"
+ },
+ "registered": {
+  "Q1": "for EACH arm, the best mean success over {0.10,0.25,0.50} exceeds its w=1.0 value with CI excluding 0 (cross-session, labelled: 8 fresh seeds against DM-C9's 4)",
+  "Q2": "the profile has an interior maximum: for each arm the best interior cell exceeds BOTH its w=0.10 and w=0.50 cells; if the peak sits at an endpoint of the swept set, report that as the finding and do not force an interior reading",
+  "Q3": "at every swept w, E6-P - E6-0 on success is positive with CI excluding 0 (paired by seed)"
+ },
+ "floor_rule": "no success comparison unless both arms' reach >= 0.30",
+ "reporting": "fresh-seed and DM-C9-seed values side by side, NEVER pooled",
+ "bootstrap": {
+  "resamples": 10000,
+  "unit": "seed",
+  "interval": "percentile"
+ },
+ "final_value": "mean of the last five snapshots",
+ "actor_policy": "dmc9's: first seed of each cell (70) at 5 evenly spaced steps; critic checkpoints 0"
+}

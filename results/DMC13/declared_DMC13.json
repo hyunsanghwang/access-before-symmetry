@@ -1,0 +1,67 @@
+{
+ "question": "where is the imposition threshold, and does taxing weight growth move it down?",
+ "inherits": "DM-C10 exactly (module imported, not copied); only the output dir and seed block differ",
+ "install": {
+  "kp": 1000,
+  "note": "dmc10 calls dmc5.install() at import"
+ },
+ "eval_starts": {
+  "n": 128,
+  "seed": 777,
+  "md5": "da0dc74932a2dbc3a3599bf1af6c3f47",
+  "expected": "da0dc74932a2dbc3a3599bf1af6c3f47"
+ },
+ "phaseA": {
+  "lams": [
+   0.5,
+   0.55,
+   0.625,
+   0.7,
+   0.75
+  ],
+  "seeds": [
+   80,
+   81,
+   82,
+   83,
+   84,
+   85
+  ],
+  "n_runs": 30,
+  "note": "0.5 and 0.75 are re-anchors on a fresh seed block"
+ },
+ "phaseB": {
+  "weight_decay": [
+   0.0001,
+   0.001
+  ],
+  "seeds": [
+   80,
+   81,
+   82,
+   83,
+   84,
+   85
+  ],
+  "n_runs": 24,
+  "lams": "the two values straddling measured lambda*",
+  "how": "critic optimizer REPLACED with AdamW at SB3's own lr over SB3's own critic parameter set; actor and entropy optimizers untouched"
+ },
+ "budget": 300000,
+ "snapshot_every": 3000,
+ "w": 1.0,
+ "registered": {
+  "U1": "reach is monotone non-decreasing in cell means across {0.5,0.55,0.625,0.70,0.75}; the largest single step localises lambda* to one interval",
+  "U2": "at the sub-threshold lambda, weight decay increases reach (CI excluding 0)",
+  "U3": "at the same cells, final emergent W1 decreases with weight decay (CI excluding 0)",
+  "note": "a failed U-2/U-3 refutes the compensation account and is the headline"
+ },
+ "floor_rule": "no success comparison unless both arms' reach >= 0.30",
+ "bootstrap": {
+  "resamples": 10000,
+  "unit": "seed",
+  "interval": "percentile"
+ },
+ "final_value": "mean of the last five snapshots",
+ "actor_policy": "dmc10's: first seed of each cell (80) at 5 evenly spaced steps; critic checkpoints 0"
+}

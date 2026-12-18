@@ -1,0 +1,67 @@
+{
+ "definition": "(E6-P - E6-0) - (E1-P - E1-0)",
+ "bootstrap": {
+  "resamples": 10000,
+  "unit": "seed",
+  "seed": 20261018,
+  "note": "arms resampled independently"
+ },
+ "arm_DMC6": {
+  "final_success": {
+   "interaction": 0.6435546875,
+   "ci": [
+    0.521484375,
+    0.7642773437499999
+   ],
+   "simple_lifted": 0.6486328125,
+   "simple_raw": 0.005078125000000003,
+   "excludes_0": true
+  },
+  "auc_success": {
+   "interaction": 0.45278961489898994,
+   "ci": [
+    0.38121165265940665,
+    0.5175387912326389
+   ],
+   "simple_lifted": 0.46026179766414144,
+   "simple_raw": 0.0074721827651515055,
+   "excludes_0": true
+  }
+ },
+ "torus": {
+  "learner A (SB3)": {
+   "rmst": {
+    "E1-0": 19550.0,
+    "E6-0": 2950.0,
+    "E1-P": 38900.0,
+    "E6-P": 2800.0
+   },
+   "interaction": -19500.0,
+   "ci": [
+    -25100.0,
+    -14150.0
+   ],
+   "simple_lifted": -150.0,
+   "simple_raw": 19350.0,
+   "excludes_0": true,
+   "note": "RMST: lower is better, so a NEGATIVE interaction means imposition helps more when lifted"
+  },
+  "learner B (program SAC)": {
+   "rmst": {
+    "E1-0": 55400.0,
+    "E6-0": 5800.0,
+    "E1-P": 60000.0,
+    "E6-P": 4750.0
+   },
+   "interaction": -5650.0,
+   "ci": [
+    -9150.0,
+    -2600.0
+   ],
+   "simple_lifted": -1050.0,
+   "simple_raw": 4600.0,
+   "excludes_0": true,
+   "note": "RMST: lower is better, so a NEGATIVE interaction means imposition helps more when lifted"
+  }
+ }
+}

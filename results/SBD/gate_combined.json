@@ -1,0 +1,40 @@
+{
+ "B": 132000,
+ "seeds_tested": [
+  90,
+  91
+ ],
+ "seed90": {
+  "final_reach": 0.746875,
+  "max_reach": 0.90625,
+  "final_success": 0.1296875,
+  "last10_minus_prev10": -0.04140624999999998,
+  "reach_clause": false,
+  "retention_clause": false
+ },
+ "seed91": {
+  "final_reach": 0.8734375,
+  "max_reach": 0.9296875,
+  "final_success": 0.1109375,
+  "last10_minus_prev10": -0.014843750000000044,
+  "reach_clause": true,
+  "retention_clause": true
+ },
+ "passed": false,
+ "note": "per-seed json files were written by separate invocations, so each carries its own 'passed'; the gate requires BOTH seeds and this is the combined verdict",
+ "diagnostic_seeds_that_defined_B": {
+  "seed50": {
+   "final_reach": 0.8453125,
+   "last10_minus_prev10": -0.05546875000000007,
+   "reach_clause": true,
+   "retention_clause": false
+  },
+  "seed51": {
+   "final_reach": 0.9,
+   "last10_minus_prev10": -0.034375000000000044,
+   "reach_clause": true,
+   "retention_clause": false
+  }
+ },
+ "diagnostic_note": "SB-B seeds 50/51 defined B via a rule on reach LEVEL over the final-five window; evaluated against the gate's clauses at B they also fail RETENTION (-0.0555, -0.0344). The selection rule is silent about slope."
+}

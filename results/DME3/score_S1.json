@@ -1,0 +1,48 @@
+{
+ "S1": {
+  "per_seed": {
+   "40": {
+    "reach": 0.00625,
+    "success": 0.0,
+    "W1": 2508.268701171875
+   },
+   "41": {
+    "reach": 0.4546875,
+    "success": 0.078125,
+    "W1": 4.248981857299805
+   },
+   "42": {
+    "reach": 0.4875,
+    "success": 0.059375,
+    "W1": 4.30434513092041
+   },
+   "43": {
+    "reach": 0.3484375,
+    "success": 0.0703125,
+    "W1": 5.277814769744873
+   },
+   "44": {
+    "reach": 0.4828125,
+    "success": 0.0640625,
+    "W1": 3.5307364463806152
+   },
+   "45": {
+    "reach": 0.40625,
+    "success": 0.078125,
+    "W1": 4.733987045288086
+   }
+  },
+  "mean_reach": 0.36432291666666666,
+  "ci": [
+   0.21276041666666667,
+   0.46692708333333327
+  ],
+  "n_seeds_ge_080": 0,
+  "max_final_W1": 2508.268701171875,
+  "clause_mean_ge_090": false,
+  "clause_5of6_ge_080": false,
+  "clause_no_W1_gt_10": false,
+  "passed": false,
+  "note": "DM-E2's collapse signature was final-five W1 of 345 and 362 in the two seeds that failed at w=0 under the old geometry"
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "question": "what is the d=6 interaction at the matched dose w=0.25?",
+ "inherits": "DM-C9 exactly (module imported, not copied); only the output dir and the arm table differ",
+ "install": {
+  "kp": 1000,
+  "narrow_starts": true,
+  "note": "dmc5.install() called explicitly at import; importing dmc9 does NOT call it"
+ },
+ "missing_cell": "E1-P",
+ "w": 0.25,
+ "seeds": [
+  22,
+  23,
+  24,
+  25
+ ],
+ "n_runs": 4,
+ "budget": 300000,
+ "snapshot_every": 3000,
+ "read_not_rerun": [
+  "E1-0 w=0.25 seeds 22-25 (results_DMC9)",
+  "E6-0 w=0.25 seeds 22-25 (results_DMC9)",
+  "E6-P w=0.25 seeds 22-25 (results_DMC9)"
+ ],
+ "eval_starts": {
+  "n": 128,
+  "seed": 777,
+  "md5": "da0dc74932a2dbc3a3599bf1af6c3f47",
+  "expected": "da0dc74932a2dbc3a3599bf1af6c3f47",
+  "verified_by": "replaying results_DMC9 actors against their recorded reach/success/return"
+ },
+ "registered": {
+  "N1": "the d=6 interaction at w=0.25, (E6P-E1P)-(E60-E10) on success, is positive with CI excluding 0 (seed bootstrap over the four matched seeds, 10,000 resamples)"
+ },
+ "descriptive": "compare with DM-D1's +0.184 at the same dose, read from results_DMD1/ at analysis time; 4 seeds here against 8 there, labelled cross-session",
+ "floor_rule": "no success comparison unless both arms' reach >= 0.30",
+ "actor_policy": "dmc9's: first seed of the cell (22) at 5 evenly spaced steps; critic checkpoints 0",
+ "final_value": "mean of the last five snapshots"
+}

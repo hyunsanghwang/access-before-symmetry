@@ -1,0 +1,54 @@
+{
+ "question": "is the critic's non-invariant content the channel?",
+ "environment": "DM-C6's stylized reacher, unchanged",
+ "learner": "SB3 SAC",
+ "encoding": "E6",
+ "w_fixed": 1.0,
+ "install": {
+  "kp": 1000,
+  "narrow_starts": true
+ },
+ "eval_starts": {
+  "n": 128,
+  "seed": 777,
+  "md5": "da0dc74932a2dbc3a3599bf1af6c3f47"
+ },
+ "lambdas": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "seeds": [
+  60,
+  61,
+  62,
+  63,
+  64,
+  65
+ ],
+ "n_runs": 30,
+ "budget": 300000,
+ "snapshot_every": 3000,
+ "deviation": {
+  "written": "Q_lam = (1-lam) Q + lam * mean_k Q(g_k s, a)",
+  "implemented": "f_lam = (1-lam) f + lam * mean_k f(g_k s), at the features extractor",
+  "reason": "DM-C6 averages features, not Q values, so the written formula's lam=1 endpoint is mean_k head(f(g_k s)) which is NOT E6-P = head(mean_k f(g_k s)); the protocol's own bit-compatibility requirement and C-3's anchoring to DM-C9's endpoints are satisfiable only at the features level",
+  "effect_on_C2": "none: lam still varies only the critic's function space at fixed reward, encoding, dose, learner and actor"
+ },
+ "registered": {
+  "C1": "Spearman(final W1, lam) over 30 runs < 0, CI excluding 0; and lam=1 cell's W1 < 1e-8 every seed",
+  "C2": "Spearman(final reach, lam) over 30 runs > 0, CI excluding 0",
+  "C3": "lam=0 reach within +-0.15 of DM-C9 E6-0 at w=1; lam=1 within +-0.15 of DM-C9 E6-P at w=1 (cross-session, labelled)",
+  "C4": "reach-vs-lam profile monotone non-decreasing cell-to-cell in means; a mid-lam dip or plateau is a finding, not smoothed",
+  "floor_rule": "no success comparison unless both arms' reach >= 0.30"
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "unit": "seed",
+  "interval": "percentile"
+ },
+ "final_value": "mean of the last five snapshots",
+ "actor_policy": "first seed per cell (60) at 5 evenly spaced steps (declared exception); critic checkpoints 0"
+}

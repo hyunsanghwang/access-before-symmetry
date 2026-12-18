@@ -1,0 +1,27 @@
+{
+ "slot": "the ONE adjustment the protocol permits (entropy coefficient OR learning rate, one, once)",
+ "gate_at_ppo_defaults": {
+  "learning_rate": "3e-4 (SB3 default)",
+  "ent_coef": 0.0,
+  "final_reach": {
+   "seed50": 0.0453125,
+   "seed51": 0.109375
+  },
+  "bar": 0.8,
+  "reach_clause": false,
+  "retention_clause": true,
+  "diagnosis": "reach is tiny but RISING (Spearman vs step +0.317/+0.571); return rises strongly (+0.938/+0.833); peaks at 258k and 297k, i.e. at the end. PPO is learning steadily and far too slowly. This is a reach failure, NOT a retention failure -- the opposite of SB-B's TD3.",
+  "artifacts": [
+   "gate_dflt_50.json",
+   "gate_dflt_51.json"
+  ]
+ },
+ "adjustment": {
+  "chosen": "learning_rate",
+  "from": "3e-4",
+  "to": "1e-3",
+  "rationale": "the budget is fixed at 300k single-env steps = 146 PPO updates, and the curves show steady under-speed rather than stalled exploration, so the learning rate is the lever that targets the measured failure; ent_coef is left at its default 0.0 and is NOT also changed",
+  "spent": true,
+  "no_further_adjustment": true
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "seed51": {
+  "final_reach": 0.475,
+  "max_reach": 0.96875,
+  "final_success": 0.0796875,
+  "last10_minus_prev10": -0.08359374999999997
+ },
+ "passed": false,
+ "noise_sigma": 0.1
+}

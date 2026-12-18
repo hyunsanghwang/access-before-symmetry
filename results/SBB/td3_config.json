@@ -1,0 +1,19 @@
+{
+ "learner": "SB3 TD3",
+ "sb3_version": "2.9.0",
+ "learning_rate": 0.001,
+ "buffer_size": 1000000,
+ "learning_starts": 100,
+ "batch_size": 256,
+ "tau": 0.005,
+ "gamma": 0.99,
+ "train_freq": "TrainFreq(frequency=1, unit=<TrainFrequencyUnit.STEP: 'step'>)",
+ "gradient_steps": 1,
+ "policy_delay": 2,
+ "target_policy_noise": 0.2,
+ "target_noise_clip": 0.5,
+ "action_noise": "NormalActionNoise(mu=[0. 0. 0.], sigma=[0.1 0.1 0.1])",
+ "net_arch": "SB3 default for TD3",
+ "features_extractor": "dmc5.Encoder, GELU 256-256-64",
+ "share_features_extractor": false
+}

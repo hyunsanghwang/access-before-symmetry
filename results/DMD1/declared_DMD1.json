@@ -1,0 +1,138 @@
+{
+ "inherits": "DM-C6's environment and learner exactly, with NSYM=12 and ANG_TOL=2.5 deg (same window/sector fraction as DM-C6)",
+ "discrepancy_flag": "protocol parenthetical expects blind ~ 0.083, but its own same-fraction rule gives 1/6; the rule is followed and the parenthetical recorded as wrong",
+ "lift_interpretation": "'E12 adds (cos12phi,sin12phi)' read as the DM-C6-style lift: 12th harmonics of BOTH alpha and phi (the obs builder's harmonic branch at NSYM=12)",
+ "nsym": 12,
+ "ang_tol_deg": 2.5,
+ "blind_analytic": 0.16666666666666669,
+ "g_sym": {
+  "n": 256,
+  "dev_next_physical_state": 0.0,
+  "dev_reward": 3.885780586188048e-16,
+  "dev_fk_vs_mujoco": 8.326672684688674e-17,
+  "dev_fk_vs_mujoco_float32_buffer": 2.386045727664765e-08,
+  "dev_misalignment_under_60deg": 3.3306690738754696e-16,
+  "note": "nut is a non-colliding mocap body, excluded from dynamics"
+ },
+ "blind_check": {
+  "n_episodes": 2048,
+  "analytic": 0.16666666666666669,
+  "empirical_align_rate": 0.16943359375,
+  "abs_gap": 0.002766927083333315,
+  "full_success_rate": 0.0,
+  "reach_rate": 0.00048828125
+ },
+ "projection_guards": {
+  "E1|order12": {
+   "float32": 1.414417575285043e-07,
+   "float64": 2.220446049250313e-16
+  },
+  "E6|order12": {
+   "float32": 2.5406479835510254e-06,
+   "float64": 3.802513859341161e-15
+  },
+  "E6|order6": {
+   "float32": 3.210734575986862e-06,
+   "float64": 7.577272143066693e-15
+  }
+ },
+ "steps": 300000,
+ "snap": 3000,
+ "final_window": 5,
+ "cells": {
+  "E1-0|0.25": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "E1-P12|0.25": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "E12-0|0.25": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "E12-P12|0.25": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "E12-W6|0.25": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "E12-0|1.0": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "E12-P12|1.0": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "E1-0|0.0": [
+   30,
+   31
+  ],
+  "E12-0|0.0": [
+   30,
+   31
+  ],
+  "E12-P12|0.0": [
+   30,
+   31
+  ]
+ },
+ "actor_snapshots": {
+  "rule": "first seed of every cell",
+  "steps": [
+   60000,
+   120000,
+   180000,
+   240000,
+   300000
+  ]
+ },
+ "registered": {
+  "D-1": "2x2 interaction on success at w=0.25 positive, CI excluding 0; E12-P12 exceeds every other arm's mean",
+  "D-2": "at w=0 all three arms reach >= 0.95 and succeed within +-0.03 of the analytic blind rate",
+  "D-3": "E12-0 success at w=0.25 < (DM-C9 E6-0 w=0.25 success, read at analysis time) - 0.10; cross-session, labelled",
+  "D-4": "at w=1, E12-0 reach <= (DM-C9 E6-0 w=1 reach, read at analysis time) + 0.10; cross-session, labelled",
+  "D-5": "E12-P12 success >= 0.80 at w=0.25",
+  "D-6": "E12-W6 success strictly between E12-0 and E12-P12, both pairwise CIs excluding 0; and E12-W6 final W1_Z12 intermediate between E12-0's and E12-P12's"
+ },
+ "floor_check": "D-3/D-4 scored only if both sides' CIs have width > 0.02",
+ "inference": {
+  "bootstrap_resamples": 10000,
+  "unit": "seed",
+  "generator_seed": 20261020
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "n_actions_min": 2048,
+ "candidates": [
+  20,
+  30,
+  40,
+  60
+ ],
+ "start_distances": {
+  "eval128": {
+   "max": 0.9382905133540382,
+   "median": 0.7201595864868975
+  },
+  "train1024": {
+   "max": 1.0008492002672378,
+   "median": 0.7172148138688444
+  },
+  "gate_max": 1.0008492002672378
+ },
+ "required_budget_m": 1.5013,
+ "rule": "budget >= 1.5 x MAXIMUM start-to-nut distance",
+ "measurements": [
+  {
+   "frame_skip": 20,
+   "n_actions": 2048,
+   "control_period_s": 0.04,
+   "tracking_ratio": 0.27,
+   "realised_m_per_step": 0.00575,
+   "travel_budget_m": 0.8619,
+   "required_budget_m": 1.5013,
+   "passes": false
+  },
+  {
+   "frame_skip": 30,
+   "n_actions": 2048,
+   "control_period_s": 0.06,
+   "tracking_ratio": 0.3987,
+   "realised_m_per_step": 0.00822,
+   "travel_budget_m": 1.2324,
+   "required_budget_m": 1.5013,
+   "passes": false
+  },
+  {
+   "frame_skip": 40,
+   "n_actions": 2048,
+   "control_period_s": 0.08,
+   "tracking_ratio": 0.51,
+   "realised_m_per_step": 0.0105,
+   "travel_budget_m": 1.5749,
+   "required_budget_m": 1.5013,
+   "passes": true
+  },
+  {
+   "frame_skip": 60,
+   "n_actions": 2048,
+   "control_period_s": 0.12,
+   "tracking_ratio": 0.6596,
+   "realised_m_per_step": 0.0135,
+   "travel_budget_m": 2.0256,
+   "required_budget_m": 1.5013,
+   "passes": true
+  }
+ ],
+ "chosen_frame_skip": 40,
+ "passed": true,
+ "dme1_expectation": "DM-E1's sweep suggested ~40; this is a fresh measurement and the choice follows it",
+ "not_done": [
+  "action scale not raised (DM-E1: raising it lowers tracking)",
+  "actuator gains untouched"
+ ]
+}

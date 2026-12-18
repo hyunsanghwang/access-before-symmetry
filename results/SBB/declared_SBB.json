@@ -1,0 +1,106 @@
+{
+ "question": "does the 2x2 hold under TD3, or is it SAC-specific?",
+ "environment": "DM-C6's stylized reacher, unchanged (dmc_env/dmc/dmc5)",
+ "install": {
+  "kp": 1000,
+  "narrow_starts": true,
+  "note": "dmc5.install() is required; without it the start distribution differs"
+ },
+ "eval_starts": {
+  "n": 128,
+  "seed": 777,
+  "md5": "da0dc74932a2dbc3a3599bf1af6c3f47",
+  "verified": "replaying results_DMC9 actors reproduces DM-C9's recorded reach/success/return exactly on these starts"
+ },
+ "env_constants": {
+  "NSYM": 6,
+  "D_TOL": 0.04,
+  "ANG_TOL_deg": 5.0,
+  "EP_LEN": 150,
+  "SIGMA": 0.08,
+  "KAPPA": 8.0,
+  "ACT_COST": 0.01,
+  "BLIND_BOUND": 0.16666666666666666
+ },
+ "td3": {
+  "learner": "SB3 TD3",
+  "sb3_version": "2.9.0",
+  "learning_rate": 0.001,
+  "buffer_size": 1000000,
+  "learning_starts": 100,
+  "batch_size": 256,
+  "tau": 0.005,
+  "gamma": 0.99,
+  "train_freq": "TrainFreq(frequency=1, unit=<TrainFrequencyUnit.STEP: 'step'>)",
+  "gradient_steps": 1,
+  "policy_delay": 2,
+  "target_policy_noise": 0.2,
+  "target_noise_clip": 0.5,
+  "action_noise": null,
+  "net_arch": "SB3 default for TD3",
+  "features_extractor": "dmc5.Encoder, GELU 256-256-64",
+  "share_features_extractor": false
+ },
+ "orbit_averaging": "critic-only; one features_extractor feeds both twin q_networks, so the six 60-deg rotations apply identically to both; critic_target likewise; actor asserted untouched",
+ "budget": 300000,
+ "snapshot_every": 3000,
+ "seeds": [
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57
+ ],
+ "w": 0.25,
+ "gate": {
+  "arm": "E1-0",
+  "w": 0.0,
+  "seeds": [
+   50,
+   51
+  ],
+  "steps": 300000,
+  "bar": "reach >= 0.80 in BOTH seeds",
+  "on_fail": "halt; at most ONE declared noise-scale adjustment"
+ },
+ "registered": {
+  "L1": "interaction (E6P-E1P)-(E60-E10) on success positive, CI excluding 0",
+  "L2": "E6-P success >= 0.70, and E6-P-E6-0 positive with CI excluding 0",
+  "L3": "averaged arms' final W1 < 1e-8; unconstrained arms' > 0.1",
+  "L4": "E6-P reach >= 0.80",
+  "floor_rule": "no success comparison unless both arms' reach >= 0.30"
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "unit": "seed",
+  "interval": "percentile"
+ },
+ "final_value": "mean of the last five snapshots",
+ "actor_policy": "first seed per cell (50) at 5 evenly spaced steps (declared exception); critic checkpoints 0",
+ "declared_adjustment": {
+  "slot": "the ONE noise-scale adjustment the protocol permits on gate failure",
+  "gate_at_sb3_defaults": {
+   "action_noise": null,
+   "reach": {
+    "seed50": 0.4,
+    "seed51": 0.259375
+   },
+   "bar": 0.8,
+   "passed": false,
+   "artifacts": [
+    "gate_dflt_50.json",
+    "gate_dflt_51.json"
+   ],
+   "note": "SB3's TD3 default is action_noise=None, so after learning_starts=100 the policy is deterministic and there is no exploration at all"
+  },
+  "adjustment": {
+   "action_noise": "NormalActionNoise(mean=0, sigma=0.1) on all 3 action dims",
+   "rationale": "the standard TD3 exploration noise (Fujimoto et al. 2018); it is a noise SCALE change only -- policy_delay, target_policy_noise and target_noise_clip stay at SB3 defaults",
+   "spent": true,
+   "no_further_adjustment": true
+  }
+ }
+}

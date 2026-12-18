@@ -1,0 +1,55 @@
+{
+ "inherits": "DM-C6 exactly (src/dmc6.py, src/dmc5.py)",
+ "partB": {
+  "arm": "E6-W",
+  "seeds": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "steps": 300000,
+  "snap": 3000,
+  "wrong_group": "Z/8 on the nut's yaw (45-degree rotations)",
+  "rotation": "(cos phi, sin phi) by j*45 deg and (cos 6phi, sin 6phi) by j*270 deg, since 6*45 = 270",
+  "rotation_check_vs_obs_phi_plus_45": 1.549720764049134e-06,
+  "rotation_threshold": 0.0001,
+  "not_a_symmetry": {
+   "max_dev_under_45deg": 0.9758958513424967,
+   "max_dev_under_60deg": 5.773159728050814e-15,
+   "reward_range": [
+    -0.38782655778996145,
+    0.9499705932885054
+   ]
+  },
+  "registered": {
+   "B-1": "E6-W final success < E6-P's, CI of the difference excluding 0",
+   "B-2": "E6-W <= E6-0 (direction only)"
+  }
+ },
+ "partC": {
+  "arms": [
+   "E6-0",
+   "E6-P"
+  ],
+  "seeds": [
+   18,
+   19,
+   20,
+   21
+  ],
+  "steps": 900000,
+  "snap": 9000,
+  "registered": "none; reported",
+  "question": "speed-up (E6-0 converges to E6-P) or ceiling (E6-0 plateaus below)"
+ },
+ "inference": {
+  "bootstrap_resamples": 10000,
+  "unit": "seed",
+  "generator_seed": 20261018
+ }
+}

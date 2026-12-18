@@ -1,0 +1,77 @@
+{
+ "decomposition": {
+  "E_I_Qbar": 0.05753828451824117,
+  "E_I_Qhat": 0.0710635046988682,
+  "E_notI_Qbar": 0.7074184552466737,
+  "E_notI_Qhat": 0.1406921603268965,
+  "E_DC_Qbar": 308.0855601414254,
+  "nA": 81,
+  "f_V": 0.4474143390112818,
+  "weak_lever_flag": false
+ },
+ "potential_checks": {
+  "phi_V": {
+   "off_K_rel": 0.0,
+   "energy_I": 0.05753828451824117,
+   "resid_I_Qbar": 1.6465930652533112e-29
+  },
+  "phi_c": {
+   "off_K_rel": 0.0,
+   "energy_I": 0.03705425774616621,
+   "resid_I_Qbar": 0.002594368998995415,
+   "cos_with_phi_V": 0.9962118297611896,
+   "rel_sq_error": 0.045089439504803576,
+   "vi_iters_16": 360
+  },
+  "phi_neg": {
+   "off_K_rel": 0.0,
+   "energy_I": 0.05753828451824117,
+   "resid_I_Qbar": 0.23015313807296472
+  },
+  "phi_rand": {
+   "off_K_rel": 0.0,
+   "energy_I": 0.05753828451824115,
+   "resid_I_Qbar": 0.09802537702128455
+  }
+ },
+ "V1_lemma": {
+  "phi_V": {
+   "advantage_max_dev": 1.7763568394002505e-15,
+   "greedy_sets_identical": true
+  },
+  "phi_c": {
+   "advantage_max_dev": 1.7763568394002505e-15,
+   "greedy_sets_identical": true
+  },
+  "phi_neg": {
+   "advantage_max_dev": 1.7763568394002505e-15,
+   "greedy_sets_identical": true
+  },
+  "phi_rand": {
+   "advantage_max_dev": 1.7763568394002505e-15,
+   "greedy_sets_identical": true
+  }
+ },
+ "V3_soft": {
+  "phi_V": {
+   "max_dev": 2.7856827955474728e-11,
+   "passed": true
+  },
+  "phi_c": {
+   "max_dev": 2.254907371934678e-11,
+   "passed": true
+  },
+  "phi_neg": {
+   "max_dev": 7.507239274673339e-11,
+   "passed": true
+  },
+  "phi_rand": {
+   "max_dev": 1.248068315362616e-11,
+   "passed": true
+  }
+ },
+ "alpha": 0.21181005239486694,
+ "symmetry_max": 4.6629367034256575e-15,
+ "inaccessible_set": "p != 0 (E1)",
+ "rand_seed": 500
+}

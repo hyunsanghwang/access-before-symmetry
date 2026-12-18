@@ -1,0 +1,68 @@
+{
+ "inherits": "DM-C5 exactly (src/dmc5.py): environment, learner, architecture",
+ "environment": "DM-C3 config (b) with the FULL reward; sigma 0.08, tolerance 0.04, 150-step episodes, position targets, narrow starts",
+ "learner": "SB3 SAC, custom features extractor 256-256-64 GELU, share_features_extractor=False, SB3 defaults otherwise, gamma=0.99 from the task",
+ "budget": 300000,
+ "snapshot_every": 3000,
+ "seeds": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "seeds_note": "DM-C5's pilot seeds 0-1 are excluded from scoring",
+ "actor_snapshots": {
+  "seed": 2,
+  "steps": [
+   60000,
+   120000,
+   180000,
+   240000,
+   300000
+  ],
+  "note": "the protocol says 'seed 0 of each arm'; seeds 0-1 are excluded here, so the first SCORED seed is used and the choice is declared"
+ },
+ "arms": [
+  "E1-0",
+  "E6-0",
+  "E1-D",
+  "E1-P",
+  "E6-P"
+ ],
+ "projection_guard": {
+  "threshold": 0.0001,
+  "production_float32": {
+   "E1": 1.740648074566309e-07,
+   "E6": 1.601874828338623e-06,
+   "D": 0.9999986290931702
+  },
+  "float64_replica": {
+   "E1": 3.3306690738754696e-16,
+   "E6": 3.747002708109903e-15,
+   "D": 0.9999987341429997
+  },
+  "note": "a genuine mismatch is O(1) (encoding D); E1/E6 residuals are float32 precision"
+ },
+ "primary_metrics": {
+  "final_success": "mean success over the last 5 snapshots",
+  "final_return": "mean return over the same window",
+  "auc": "area under the success curve, normalised by the budget, i.e. the time-average success over the run (dimensionless, in [0,1])"
+ },
+ "inference": {
+  "bootstrap_resamples": 10000,
+  "unit": "seed",
+  "generator_seed": 20261017,
+  "interval": "percentile 2.5/97.5"
+ },
+ "registered": {
+  "F-1": "E6-0 - E1-0 in final success > 0 with CI excluding 0; same for AUC",
+  "F-2": "E1-D - E1-0 final-success CI includes 0, AND E6-0 - E1-D CI excludes 0",
+  "F-3": "E1-P final success <= E1-0's (direction only)",
+  "F-4": "E6-P - E6-0 final-success CI includes 0 or favours E6-P",
+  "F-5": "E6-0 - E1-0 in final REACH-success: CI reported; registered in direction only as not negative (upper bound > 0)"
+ }
+}

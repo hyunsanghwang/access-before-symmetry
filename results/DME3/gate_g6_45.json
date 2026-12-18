@@ -1,0 +1,9 @@
+{
+ "seed45": {
+  "final_reach": 0.40625,
+  "final_success": 0.078125,
+  "final_W1": 4.733987045288086,
+  "max_reach": 0.625,
+  "last10_minus_prev10": -0.03125
+ }
+}

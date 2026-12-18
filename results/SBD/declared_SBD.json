@@ -1,0 +1,97 @@
+{
+ "question": "does the 2x2 hold under TD3 at a budget where TD3 is still competent?",
+ "inherits": "SB-B exactly (module imported, not copied); only budget, seeds and output dir differ",
+ "budget": {
+  "rule": "largest B with both SB-B noise seeds' reach >= 0.80 over the final-five-snapshot window ending at B",
+  "largest_B_all_five_ge_080": 132000,
+  "largest_B_mean_of_five_ge_080": 138000,
+  "chosen": 132000,
+  "chosen_reading": "every snapshot in the window clears the bar (the literal and conservative reading)",
+  "source": "results_SBB/snaps_gate_n0p1_E1_0_w0p0_s{50,51}.csv",
+  "not_a_rescoring": "SB-B's gate was registered and scored at 300k and failed there; that verdict is unchanged"
+ },
+ "B": 132000,
+ "snapshot_every": 3000,
+ "actor_steps": [
+  26400,
+  52800,
+  79200,
+  105600,
+  132000
+ ],
+ "eval_starts": {
+  "n": 128,
+  "seed": 777,
+  "md5": "da0dc74932a2dbc3a3599bf1af6c3f47",
+  "expected": "da0dc74932a2dbc3a3599bf1af6c3f47"
+ },
+ "td3": {
+  "learner": "SB3 TD3",
+  "sb3_version": "2.9.0",
+  "learning_rate": 0.001,
+  "buffer_size": 1000000,
+  "learning_starts": 100,
+  "batch_size": 256,
+  "tau": 0.005,
+  "gamma": 0.99,
+  "train_freq": "TrainFreq(frequency=1, unit=<TrainFrequencyUnit.STEP: 'step'>)",
+  "gradient_steps": 1,
+  "policy_delay": 2,
+  "target_policy_noise": 0.2,
+  "target_noise_clip": 0.5,
+  "action_noise": "NormalActionNoise(mu=[0. 0. 0.], sigma=[0.1 0.1 0.1])",
+  "net_arch": "SB3 default for TD3",
+  "features_extractor": "dmc5.Encoder, GELU 256-256-64",
+  "share_features_extractor": false
+ },
+ "noise": {
+  "sigma": 0.1,
+  "provenance": "SB-B's spent adjustment, carried as declared config; no further changes"
+ },
+ "gate": {
+  "arm": "E1-0",
+  "w": 0.0,
+  "seeds": [
+   90,
+   91
+  ],
+  "budget": 132000,
+  "bar": "final reach >= 0.80 in BOTH seeds AND last-ten minus previous-ten gain > -0.02 in both",
+  "adjustments_permitted": 0,
+  "on_fail": "halt; the learner question closes unanswered after three learners"
+ },
+ "grid": {
+  "arms": [
+   "E1-0",
+   "E1-P",
+   "E6-0",
+   "E6-P"
+  ],
+  "w": 0.25,
+  "seeds": [
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57
+  ],
+  "n_runs": 32
+ },
+ "registered": {
+  "M1": "interaction (E6P-E1P)-(E60-E10) on success positive, CI excluding 0",
+  "M2": "E6-P success >= 0.50 (lower than SAC's 0.70 because the horizon is roughly half; declared as such) and E6-P-E6-0 positive with CI excluding 0",
+  "M3": "averaged arms' final W1 < 1e-8; unconstrained arms' > 0.1",
+  "M4": "reach-floor rule for all success comparisons (both arms >= 0.30)"
+ },
+ "bootstrap": {
+  "resamples": 10000,
+  "unit": "seed",
+  "interval": "percentile"
+ },
+ "final_value": "mean of the last five snapshots AT B",
+ "actor_policy": "first seed per cell (50) at 5 evenly spaced steps (declared exception); critic checkpoints 0",
+ "hard_stop": "final attempt on the learner question, either way"
+}

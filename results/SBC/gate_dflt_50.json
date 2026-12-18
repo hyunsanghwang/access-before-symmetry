@@ -1,0 +1,15 @@
+{
+ "seed50": {
+  "final_reach": 0.0453125,
+  "max_reach": 0.0703125,
+  "final_success": 0.0046875,
+  "last10_minus_prev10": 0.015625,
+  "reach_clause": false,
+  "retention_clause": true
+ },
+ "passed": false,
+ "adjustment": {
+  "ent_coef": null,
+  "learning_rate": null
+ }
+}

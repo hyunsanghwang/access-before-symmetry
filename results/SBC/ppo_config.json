@@ -1,0 +1,21 @@
+{
+ "learner": "SB3 PPO",
+ "sb3_version": "2.9.0",
+ "device": "cpu",
+ "n_envs": 1,
+ "n_steps": 2048,
+ "batch_size": 64,
+ "n_epochs": 10,
+ "learning_rate": 0.001,
+ "ent_coef": "SB3 default 0.0",
+ "gamma": 0.99,
+ "gae_lambda": 0.95,
+ "clip_range": "SB3 default 0.2",
+ "vf_coef": 0.5,
+ "max_grad_norm": 0.5,
+ "total_timesteps": 300000,
+ "budget_note": "n_envs=1 so total_timesteps == 300000 single-env steps; 146 rollouts; 46720 gradient steps",
+ "features_extractor": "dmc5.Encoder, GELU 256-256-64",
+ "share_features_extractor": false,
+ "orbit_averaging": "value-function only (vf_features_extractor)"
+}

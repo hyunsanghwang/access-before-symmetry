@@ -1,0 +1,53 @@
+{
+ "frame_skip": 40,
+ "A_handwritten": {
+  "gain0.5": {
+   "gain": 0.5,
+   "reach": 0.078125,
+   "success": 0.0390625,
+   "median_final_distance": 0.06661294307744972,
+   "align_rate": 0.953125
+  },
+  "gain1.0": {
+   "gain": 1.0,
+   "reach": 0.09375,
+   "success": 0.0546875,
+   "median_final_distance": 0.06326591114109487,
+   "align_rate": 0.9609375
+  },
+  "gain2.0": {
+   "gain": 2.0,
+   "reach": 0.109375,
+   "success": 0.09375,
+   "median_final_distance": 0.062448975813721386,
+   "align_rate": 0.953125
+  }
+ },
+ "B_convergence": {
+  "snaps_g3_E1_0_w0p0_s80.csv": {
+   "final5": 0.778125,
+   "max": 0.7890625,
+   "mean_first_third": 0.020833333333333332,
+   "mean_last_third": 0.6801609848484849,
+   "last10_minus_prev10": 0.08281250000000007,
+   "still_rising": true,
+   "slope_per_100k": 0.14509177250445637
+  },
+  "snaps_g3_E1_0_w0p0_s81.csv": {
+   "final5": 0.48125,
+   "max": 0.5234375,
+   "mean_first_third": 0.004971590909090909,
+   "mean_last_third": 0.296875,
+   "last10_minus_prev10": 0.09921874999999997,
+   "still_rising": true,
+   "slope_per_100k": 0.37521933489304804
+  }
+ },
+ "C_E5": {
+  "note": "the G-3 pilot ran with save_first=False, so no actor was persisted and the final-distance distribution cannot be recomputed; reach-success is the recorded proxy and E-5 is reported as CANNOT-SCORE",
+  "reach_proxy": {
+   "snaps_g3_E1_0_w0p0_s80.csv": 0.778125,
+   "snaps_g3_E1_0_w0p0_s81.csv": 0.48125
+  }
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "inherits": "DM-E1 / DM-E1b exactly; the ONLY change is the budget",
+ "budget": 500000,
+ "snapshot_every": 5000,
+ "actor_steps": [
+  100000,
+  200000,
+  300000,
+  400000,
+  500000
+ ],
+ "frame_skip": 40,
+ "g0": {
+  "n_actions_min": 2048,
+  "candidates": [
+   20,
+   30,
+   40,
+   60
+  ],
+  "start_distances": {
+   "eval128": {
+    "max": 0.9382905133540382,
+    "median": 0.7201595864868975
+   },
+   "train1024": {
+    "max": 1.0008492002672378,
+    "median": 0.7172148138688444
+   },
+   "gate_max": 1.0008492002672378
+  },
+  "required_budget_m": 1.5013,
+  "rule": "budget >= 1.5 x MAXIMUM start-to-nut distance",
+  "measurements": [
+   {
+    "frame_skip": 20,
+    "n_actions": 2048,
+    "control_period_s": 0.04,
+    "tracking_ratio": 0.27,
+    "realised_m_per_step": 0.00575,
+    "travel_budget_m": 0.8619,
+    "required_budget_m": 1.5013,
+    "passes": false
+   },
+   {
+    "frame_skip": 30,
+    "n_actions": 2048,
+    "control_period_s": 0.06,
+    "tracking_ratio": 0.3987,
+    "realised_m_per_step": 0.00822,
+    "travel_budget_m": 1.2324,
+    "required_budget_m": 1.5013,
+    "passes": false
+   },
+   {
+    "frame_skip": 40,
+    "n_actions": 2048,
+    "control_period_s": 0.08,
+    "tracking_ratio": 0.51,
+    "realised_m_per_step": 0.0105,
+    "travel_budget_m": 1.5749,
+    "required_budget_m": 1.5013,
+    "passes": true
+   },
+   {
+    "frame_skip": 60,
+    "n_actions": 2048,
+    "control_period_s": 0.12,
+    "tracking_ratio": 0.6596,
+    "realised_m_per_step": 0.0135,
+    "travel_budget_m": 2.0256,
+    "required_budget_m": 1.5013,
+    "passes": true
+   }
+  ],
+  "chosen_frame_skip": 40,
+  "passed": true,
+  "dme1_expectation": "DM-E1's sweep suggested ~40; this is a fresh measurement and the choice follows it",
+  "not_done": [
+   "action scale not raised (DM-E1: raising it lowers tracking)",
+   "actuator gains untouched"
+  ]
+ },
+ "eval_starts_md5": "d5738da63b5041097d1927abf4987811",
+ "eval_starts_note": "VecPanda(128, seed=777).reset(); deterministic, md5-checked, identical to DM-E1b's",
+ "asset": "shared from results_DME1/asset/ (Menagerie cda5236f)",
+ "g3": {
+  "seeds": [
+   80,
+   81
+  ],
+  "bar": 0.8,
+  "saves_actor": true
+ },
+ "contingency": "if G-3 fails at 500k, halt either way: plateaued means a real asymptote (frame-skip 60 is then the author's question); still rising means do not raise the budget unasked",
+ "dme1b_extrapolation": {
+  "seed80_total": 315000,
+  "seed81_total": 385000,
+  "note": "on record as a calibration check only"
+ },
+ "phase1": {
+  "arms": [
+   "E1-0",
+   "E1-P",
+   "E6-0",
+   "E6-P"
+  ],
+  "w": 0.25,
+  "seeds": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "runs": 24
+ },
+ "registered": "E-1..E-4 as in DM-E1; E-5 already passed in DM-E1b (results_DME1b/score_E5.json), carried forward"
+}

@@ -1,0 +1,9 @@
+{
+ "seed42": {
+  "final_reach": 0.4875,
+  "final_success": 0.059375,
+  "final_W1": 4.30434513092041,
+  "max_reach": 0.6796875,
+  "last10_minus_prev10": -0.02734375
+ }
+}
